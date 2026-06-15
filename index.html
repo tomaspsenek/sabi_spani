@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Španielčina – Priamy a Nepriamy Predmet</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0a0a1a 0%, #0d1533 50%, #0a1a2e 100%);
+    min-height: 100vh;
+    color: #fff;
+    padding: 0;
+  }
+
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+    min-height: 100vh;
+  }
+
+  .glass-header {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 28px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .glass-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  }
+  .flag-emoji { font-size: 32px; }
+  .header-title { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; margin-top: 8px; }
+  .header-sub { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.1);
+    border-radius: 100px;
+    height: 8px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, #58cc02, #89e219);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .progress-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .theory-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    padding: 22px;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .theory-card::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    left: -40%;
+    width: 80%;
+    height: 80%;
+    background: radial-gradient(circle, rgba(88,204,2,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-bottom: 12px;
+  }
+  .badge-green { background: rgba(88,204,2,0.2); color: #89e219; border: 1px solid rgba(88,204,2,0.3); }
+  .badge-blue { background: rgba(0,122,255,0.2); color: #4da6ff; border: 1px solid rgba(0,122,255,0.3); }
+  .badge-purple { background: rgba(175,82,222,0.2); color: #c77dff; border: 1px solid rgba(175,82,222,0.3); }
+
+  .theory-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .theory-text { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.6; }
+
+  .pronoun-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .pronoun-pill {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .pronoun-pill .es { font-weight: 600; color: #58cc02; font-size: 15px; }
+  .pronoun-pill .sk { color: rgba(255,255,255,0.5); font-size: 12px; margin-top: 2px; }
+
+  .sentence-box {
+    background: rgba(88,204,2,0.08);
+    border: 1px solid rgba(88,204,2,0.2);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-top: 14px;
+  }
+  .sentence-es { font-size: 16px; font-weight: 600; color: #fff; line-height: 1.5; }
+  .sentence-sk { font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 4px; }
+  .highlight-direct { color: #58cc02; font-weight: 700; }
+  .highlight-indirect { color: #4da6ff; font-weight: 700; }
+
+  .quiz-header {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    margin: 28px 0 14px;
+  }
+
+  .question-card {
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+  .q-type-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 10px;
+  }
+  .q-text {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+
+  .options-grid { display: grid; gap: 10px; }
+  .option-btn {
+    background: rgba(255,255,255,0.06);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 14px 16px;
+    color: #fff;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: rgba(255,255,255,0.11);
+    border-color: rgba(255,255,255,0.25);
+    transform: translateY(-1px);
+  }
+  .option-btn .opt-letter {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .option-btn.correct { background: rgba(88,204,2,0.15); border-color: rgba(88,204,2,0.5); }
+  .option-btn.correct .opt-letter { background: #58cc02; color: #fff; }
+  .option-btn.wrong { background: rgba(255,75,75,0.12); border-color: rgba(255,75,75,0.4); }
+  .option-btn.wrong .opt-letter { background: #ff4b4b; color: #fff; }
+  .option-btn:disabled { cursor: default; }
+
+  .fill-blank-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .word-chip {
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+    font-family: inherit;
+    color: #fff;
+  }
+  .word-chip:hover { background: rgba(255,255,255,0.14); }
+  .word-chip.used { opacity: 0.3; cursor: default; }
+  .answer-area {
+    background: rgba(0,0,0,0.2);
+    border: 1.5px dashed rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 14px 16px;
+    min-height: 50px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .answer-chip {
+    background: rgba(0,122,255,0.2);
+    border: 1px solid rgba(0,122,255,0.4);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 14px;
+    color: #4da6ff;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .answer-placeholder { font-size: 13px; color: rgba(255,255,255,0.25); }
+
+  .feedback {
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct-fb { background: rgba(88,204,2,0.12); border: 1px solid rgba(88,204,2,0.3); color: #89e219; }
+  .feedback.wrong-fb { background: rgba(255,75,75,0.1); border: 1px solid rgba(255,75,75,0.3); color: #ff8080; }
+  .feedback-title { font-weight: 700; margin-bottom: 4px; font-size: 15px; }
+
+  .check-btn {
+    width: 100%;
+    padding: 16px;
+    border-radius: 18px;
+    border: none;
+    background: linear-gradient(135deg, #58cc02, #46a302);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 14px;
+    transition: all 0.2s ease;
+    letter-spacing: 0.2px;
+    box-shadow: 0 4px 20px rgba(88,204,2,0.3);
+  }
+  .check-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(88,204,2,0.4); }
+  .check-btn:active { transform: translateY(0); }
+  .check-btn:disabled { opacity: 0.5; cursor: default; transform: none; box-shadow: none; }
+
+  .score-toast {
+    display: none;
+    position: fixed;
+    top: 20px; left: 50%; transform: translateX(-50%);
+    background: rgba(88,204,2,0.9);
+    backdrop-filter: blur(16px);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 15px;
+    z-index: 999;
+    animation: slideDown 0.3s ease;
+  }
+  @keyframes slideDown { from { top: 0; opacity: 0; } to { top: 20px; opacity: 1; } }
+
+  .completion-card {
+    display: none;
+    background: rgba(255,255,255,0.07);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(88,204,2,0.3);
+    border-radius: 28px;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .completion-icon { font-size: 56px; margin-bottom: 16px; }
+  .completion-title { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+  .completion-sub { font-size: 15px; color: rgba(255,255,255,0.6); margin-bottom: 24px; }
+  .score-display { font-size: 48px; font-weight: 800; color: #58cc02; }
+  .score-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 24px; }
+
+  .restart-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 14px 32px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .restart-btn:hover { background: rgba(255,255,255,0.15); }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .tab-btn.active {
+    background: rgba(88,204,2,0.15);
+    border-color: rgba(88,204,2,0.4);
+    color: #89e219;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="glass-header">
+    <div class="flag-emoji">🇪🇸</div>
+    <div class="header-title">Priamy a Nepriamy Predmet</div>
+    <div class="header-sub">Objektos Directo e Indirecto · B1 Španielčina</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('teoria', event)">📖 Teória</button>
+    <button class="tab-btn" onclick="showTab('cvicenie', event)">✏️ Cvičenia</button>
+  </div>
+
+  <!-- TEORIA -->
+  <div class="section active" id="teoria">
+
+    <div class="theory-card">
+      <span class="badge badge-green">✦ Priamy predmet · OD</span>
+      <div class="theory-title">Objeto Directo (OD)</div>
+      <div class="theory-text">Odpovedá na otázku <strong>Koho? / Čo?</strong> (¿A quién? / ¿Qué?). Je to osoba alebo vec, na ktorú sa priamo vzťahuje dej.</div>
+      <div class="pronoun-row">
+        <div class="pronoun-pill"><div class="es">me</div><div class="sk">mňa / ma</div></div>
+        <div class="pronoun-pill"><div class="es">te</div><div class="sk">teba / ťa</div></div>
+        <div class="pronoun-pill"><div class="es">lo / la</div><div class="sk">ho / ju</div></div>
+        <div class="pronoun-pill"><div class="es">nos</div><div class="sk">nás</div></div>
+        <div class="pronoun-pill"><div class="es">os</div><div class="sk">vás</div></div>
+        <div class="pronoun-pill"><div class="es">los / las</div><div class="sk">ich / ich</div></div>
+      </div>
+      <div class="sentence-box">
+        <div class="sentence-es">Ella <span class="highlight-direct">lo</span> llama. (Ella llama al <span class="highlight-direct">chico</span>.)</div>
+        <div class="sentence-sk">Ona ho volá. → <em>lo</em> = chlapca (priamy predmet)</div>
+      </div>
+      <div class="sentence-box" style="margin-top: 10px;">
+        <div class="sentence-es">¿Ves <span class="highlight-direct">la película</span>? — Sí, <span class="highlight-direct">la</span> veo.</div>
+        <div class="sentence-sk">Pozeráš film? — Áno, pozerám ho.</div>
+      </div>
+    </div>
+
+    <div class="theory-card">
+      <span class="badge badge-blue">✦ Nepriamy predmet · OI</span>
+      <div class="theory-title">Objeto Indirecto (OI)</div>
+      <div class="theory-text">Odpovedá na otázku <strong>Komu? / Pre koho?</strong> (¿A quién? / ¿Para quién?). Hovorí nám, kto dostáva alebo komu je určená akcia.</div>
+      <div class="pronoun-row">
+        <div class="pronoun-pill"><div class="es">me</div><div class="sk">mne / mi</div></div>
+        <div class="pronoun-pill"><div class="es">te</div><div class="sk">tebe / ti</div></div>
+        <div class="pronoun-pill"><div class="es">le</div><div class="sk">jemu / jej</div></div>
+        <div class="pronoun-pill"><div class="es">nos</div><div class="sk">nám</div></div>
+        <div class="pronoun-pill"><div class="es">os</div><div class="sk">vám</div></div>
+        <div class="pronoun-pill"><div class="es">les</div><div class="sk">im</div></div>
+      </div>
+      <div class="sentence-box">
+        <div class="sentence-es"><span class="highlight-indirect">Le</span> doy el libro <span class="highlight-indirect">a María</span>.</div>
+        <div class="sentence-sk">Dávam jej knihu. → <em>le</em> = Márii (nepriamy predmet)</div>
+      </div>
+      <div class="sentence-box" style="margin-top: 10px;">
+        <div class="sentence-es">Mi madre <span class="highlight-indirect">me</span> compra un regalo.</div>
+        <div class="sentence-sk">Mama mi kupuje darček. → <em>me</em> = mne</div>
+      </div>
+    </div>
+
+    <div class="theory-card">
+      <span class="badge badge-purple">✦ Oba naraz</span>
+      <div class="theory-title">OI + OD spoločne</div>
+      <div class="theory-text">Keď sú oba zámenné predmety vedľa seba, nepriamy ide vždy pred priamym. <strong>le/les → se</strong> pred lo/la/los/las!</div>
+      <div class="sentence-box">
+        <div class="sentence-es">Te lo doy. → <span class="highlight-indirect">Te</span> (komu) + <span class="highlight-direct">lo</span> (čo)</div>
+        <div class="sentence-sk">Dávam ti to.</div>
+      </div>
+      <div class="sentence-box" style="margin-top: 10px;">
+        <div class="sentence-es"><span class="highlight-indirect">Se</span> <span class="highlight-direct">lo</span> explico a ella. (nie: <em>le lo</em>)</div>
+        <div class="sentence-sk">Vysvetľujem jej to. → le → se pred lo</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CVICENIA -->
+  <div class="section" id="cvicenie">
+    <div id="progress-wrap">
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="pbar" style="width:0%"></div></div>
+      <div class="progress-label"><span id="q-label">Otázka 1 z 6</span><span id="score-label">⭐ 0</span></div>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="completion-card" id="completion">
+      <div class="completion-icon">🎉</div>
+      <div class="completion-title">¡Excelente!</div>
+      <div class="completion-sub">Dokončil si lekciu o predmetoch!</div>
+      <div class="score-display" id="final-score">0/6</div>
+      <div class="score-label">správnych odpovedí</div>
+      <button class="restart-btn" onclick="restartQuiz()">🔄 Zopakovať lekciu</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="score-toast" id="toast">+10 XP!</div>
+
+<script>
+const questions = [
+  {
+    type: 'multiple',
+    question: '¿Cuál es el pronombre de objeto directo para "ella"?',
+    qsk: 'Ktoré zámenné slovo je priamy predmet pre "ella" (ona)?',
+    options: ['le', 'la', 'se', 'les'],
+    correct: 1,
+    explanation: '"la" je priamy predmet ženského rodu 3. osoby. "le" je nepriamy predmet.'
+  },
+  {
+    type: 'multiple',
+    question: 'Veo ___ a mi amiga cada día.',
+    qsk: 'Doplň správny priamy predmet namiesto "a mi amiga":',
+    options: ['le', 'lo', 'la', 'se'],
+    correct: 2,
+    explanation: '"la" — amiga je ženského rodu, priamy predmet (Koho vidím?)'
+  },
+  {
+    type: 'multiple',
+    question: '___ doy flores a mi madre.',
+    qsk: 'Ktorý nepriamy predmet patrí sem?',
+    options: ['Lo', 'La', 'Le', 'Me'],
+    correct: 2,
+    explanation: '"Le" — dávam jej (matke) kvety. "Komu?" = nepriamy predmet → le'
+  },
+  {
+    type: 'fillblank',
+    question: 'Preusporiadaj slová do správnej vety:',
+    sentence: 'Ella ___ ___ explica a nosotros.',
+    words: ['nos', 'lo', 'se', 'les'],
+    correct: ['nos', 'lo'],
+    explanation: '"nos lo" — nos = nám (OI), lo = to (OD). OI ide vždy pred OD.'
+  },
+  {
+    type: 'multiple',
+    question: 'María le compra un regalo a Juan. ¿Cuál es el OD?',
+    qsk: 'Čo je v tejto vete priamy predmet (OD)?',
+    options: ['María', 'le', 'un regalo', 'Juan'],
+    correct: 2,
+    explanation: '"un regalo" (darček) je priamy predmet — Čo kupuje? Darček. "Juan" je nepriamy predmet — Komu? Juanovi.'
+  },
+  {
+    type: 'multiple',
+    question: 'Le envío un mensaje a ellos. → ___ ___ envío.',
+    qsk: 'Nahraď oba predmety zámenami (le→se pred lo):',
+    options: ['Lo les envío', 'Se lo envío', 'Le lo envío', 'Los les envío'],
+    correct: 1,
+    explanation: '"Se lo envío" — "les" sa mení na "se" pred "lo". Správne poradie: OI + OD → se + lo'
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+let fillSelected = [];
+
+function showTab(tab, event) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  event.target.classList.add('active');
+  if (tab === 'cvicenie') renderQuestion();
+}
+
+function renderQuestion() {
+  if (current >= questions.length) {
+    document.getElementById('quiz-container').style.display = 'none';
+    document.getElementById('completion').style.display = 'block';
+    document.getElementById('final-score').textContent = score + '/' + questions.length;
+    return;
+  }
+
+  const q = questions[current];
+  answered = false;
+  fillSelected = [];
+
+  document.getElementById('pbar').style.width = (current / questions.length * 100) + '%';
+  document.getElementById('q-label').textContent = 'Otázka ' + (current+1) + ' z ' + questions.length;
+  document.getElementById('score-label').textContent = '⭐ ' + score;
+
+  let html = '';
+
+  if (q.type === 'multiple') {
+    html = `
+      <div class="question-card">
+        <div class="q-type-badge">Vyber správnu odpoveď</div>
+        <div class="q-text">${q.question}${q.qsk ? '<br><span style="font-size:13px;color:rgba(255,255,255,0.5);font-weight:400;">' + q.qsk + '</span>' : ''}</div>
+        <div class="options-grid">
+          ${q.options.map((opt, i) => `
+            <button class="option-btn" onclick="checkAnswer(${i})" id="opt-${i}">
+              <span class="opt-letter">${['A','B','C','D'][i]}</span>
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div class="feedback" id="feedback"></div>
+      </div>
+    `;
+  } else if (q.type === 'fillblank') {
+    const shuffled = [...q.words].sort(() => Math.random() - 0.5);
+    html = `
+      <div class="question-card">
+        <div class="q-type-badge">Poskladaj vetu</div>
+        <div class="q-text">${q.question}<br><span style="font-size:13px;color:rgba(255,255,255,0.5);font-weight:400;">${q.sentence}</span></div>
+        <div class="answer-area" id="answer-area"><span class="answer-placeholder">Klikni na slová nižšie...</span></div>
+        <div class="fill-blank-area" id="word-pool">
+          ${shuffled.map((w, i) => `<button class="word-chip" id="chip-${i}" onclick="addWord('${w}',${i})">${w}</button>`).join('')}
+        </div>
+        <button class="check-btn" onclick="checkFill()">Skontrolovať</button>
+        <div class="feedback" id="feedback"></div>
+      </div>
+    `;
+  }
+
+  document.getElementById('quiz-container').innerHTML = html;
+  document.getElementById('quiz-container').style.display = 'block';
+}
+
+function checkAnswer(i) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const buttons = document.querySelectorAll('.option-btn');
+  buttons.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('feedback');
+
+  if (i === q.correct) {
+    buttons[i].classList.add('correct');
+    score++;
+    fb.className = 'feedback show correct-fb';
+    fb.innerHTML = '<div class="feedback-title">✓ Správne!</div>' + q.explanation;
+    showToast('+10 XP! 🔥');
+  } else {
+    buttons[i].classList.add('wrong');
+    buttons[q.correct].classList.add('correct');
+    fb.className = 'feedback show wrong-fb';
+    fb.innerHTML = '<div class="feedback-title">✗ Skoro...</div>' + q.explanation;
+  }
+
+  setTimeout(() => { current++; renderQuestion(); }, 2400);
+}
+
+function addWord(word, idx) {
+  if (answered) return;
+  const chip = document.getElementById('chip-' + idx);
+  if (chip.classList.contains('used')) return;
+  chip.classList.add('used');
+  fillSelected.push({ word, idx });
+
+  const area = document.getElementById('answer-area');
+  const placeholder = area.querySelector('.answer-placeholder');
+  if (placeholder) placeholder.remove();
+
+  const chip2 = document.createElement('button');
+  chip2.className = 'answer-chip';
+  chip2.textContent = word;
+  chip2.onclick = () => removeWord(word, idx, chip2);
+  area.appendChild(chip2);
+}
+
+function removeWord(word, idx, el) {
+  if (answered) return;
+  el.remove();
+  const chip = document.getElementById('chip-' + idx);
+  if (chip) chip.classList.remove('used');
+  fillSelected = fillSelected.filter(f => !(f.word === word && f.idx === idx));
+  const area = document.getElementById('answer-area');
+  if (!area.children.length) {
+    area.innerHTML = '<span class="answer-placeholder">Klikni na slová nižšie...</span>';
+  }
+}
+
+function checkFill() {
+  if (answered) return;
+  const q = questions[current];
+  const userAnswer = fillSelected.map(f => f.word);
+  const isCorrect = JSON.stringify(userAnswer) === JSON.stringify(q.correct);
+
+  answered = true;
+  const fb = document.getElementById('feedback');
+  document.querySelector('.check-btn').disabled = true;
+
+  if (isCorrect) {
+    score++;
+    fb.className = 'feedback show correct-fb';
+    fb.innerHTML = '<div class="feedback-title">✓ Správne!</div>' + q.explanation;
+    showToast('+10 XP! 🔥');
+  } else {
+    fb.className = 'feedback show wrong-fb';
+    fb.innerHTML = '<div class="feedback-title">✗ Správna odpoveď: ' + q.correct.join(' ') + '</div>' + q.explanation;
+  }
+
+  setTimeout(() => { current++; renderQuestion(); }, 2600);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 1600);
+}
+
+function restartQuiz() {
+  current = 0;
+  score = 0;
+  answered = false;
+  fillSelected = [];
+  document.getElementById('completion').style.display = 'none';
+  document.getElementById('quiz-container').style.display = 'block';
+  renderQuestion();
+}
+</script>
+</body>
+</html>
